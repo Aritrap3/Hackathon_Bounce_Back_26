@@ -6,7 +6,7 @@ Our game for the STEM in the South Hackathon, Bounce Back challenge.
 
 ## Play it
 
-Open the game here: https://aritrap3.github.io/hackathon_bounce_back_26/
+Open the game here: https://aritrap3.github.io/Hackathon_Bounce_Back_26/
 
 (You can also download `index.html` and open it in any web browser.)
 
