@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Springback</title>
+<meta name="claude:search" content="Springback is a playable browser game about resilience. Choose boost cards that match the weather forecast, then bounce through four storm-tested chapters: a person, an ecosystem, a community and a food system. Built for the Bounce Back game design challenge.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b1024">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;family=Bagel+Fat+One&amp;display=swap">
+<style>
+/*{{CSS}}*/
+</style>
+</head>
+<body>
+
+<!-- Icon sprite: every icon in the game lives here. Use with <svg class="ic"><use href="#i-name"/></svg> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21s-7.8-4.9-9.4-10.2C1.6 7.6 3.6 4.5 6.9 4.5c2.1 0 3.7 1.1 5.1 3 1.4-1.9 3-3 5.1-3 3.3 0 5.3 3.1 4.3 6.3C19.8 16.1 12 21 12 21z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.8l7.4 2.8v5.6c0 4.6-3.1 8.4-7.4 10-4.3-1.6-7.4-5.4-7.4-10V5.6z"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.2 1.2-6.5L2.5 9.5l6.6-.9z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 4.5h3.4v15H7zM13.6 4.5H17v15h-3.4z"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5v5h3.6L13 19V5L7.6 9.5zM16.5 9a4.2 4.2 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5v5h3.6L13 19V5L7.6 9.5zM17 9.5l4 5M21 9.5l-4 5"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M14.5 5l-7 7 7 7"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9.5 5l7 7-7 7"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M5 9.5l7 7 7-7"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M5 14.5l7-7 7 7"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24"><path d="M12 11.2a3.7 3.7 0 1 0 0-7.4 3.7 3.7 0 0 0 0 7.4zM4.8 20.5c.7-4 3.6-6.2 7.2-6.2s6.5 2.2 7.2 6.2"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7.2 18.5h10.3a3.7 3.7 0 0 0 .7-7.3 5.7 5.7 0 0 0-11-1.2A4.3 4.3 0 0 0 7.2 18.5z"/></symbol>
+  <symbol id="i-wind" viewBox="0 0 24 24"><path d="M3 8.5h10a2.6 2.6 0 1 0-2.6-2.6M3 12.5h15a2.6 2.6 0 1 1-2.6 2.6M3 16.5h7"/></symbol>
+  <symbol id="i-flood" viewBox="0 0 24 24"><path d="M2 7.5c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 13c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 18.5c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 2.8c1 3.4 4.8 5.2 4.8 9.8a4.8 4.8 0 0 1-9.6 0c0-1.9.8-3.2 1.9-4.3.2 1.3.9 2.1 1.8 2.4-.1-2.7.4-5.1 1.1-7.9z"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3c3.2 4.2 5.8 7.2 5.8 10.4a5.8 5.8 0 0 1-11.6 0C6.2 10.2 8.8 7.2 12 3z"/></symbol>
+  <symbol id="i-crack" viewBox="0 0 24 24"><path d="M3 5.5l5.5 4.5-3.5 3 6 3.2-2.2 4.8M21 5l-4.5 4 3.5 3.2-5.5 2.2"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3.2l9.4 16.3H2.6zM12 10v4.4M12 17.3v.2"/></symbol>
+  <symbol id="i-fall" viewBox="0 0 24 24"><path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M4 20h16"/></symbol>
+  <symbol id="i-all" viewBox="0 0 24 24"><path d="M12 3l2.2 5.8 5.8 2.2-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/></symbol>
+  <symbol id="i-net" viewBox="0 0 24 24"><path d="M3 7.5h18M3.5 7.5c.5 6 3.6 9.5 8.5 9.5s8-3.5 8.5-9.5M8 7.5l1.2 9M16 7.5l-1.2 9M12 7.5v9.5"/></symbol>
+  <symbol id="i-regen" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.5-5.8M20.5 3.5v4.2h-4.2"/></symbol>
+  <symbol id="i-spring" viewBox="0 0 24 24"><path d="M7 4.5h10M8 8.5c0 1.6 8 1.6 8 3.2s-8 1.6-8 3.2 8 1.6 8 3.2M7 20h10"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6.2 16.8h11.6l-1.6-2.4V10a4.2 4.2 0 0 0-8.4 0v4.4zM10 19.4a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-magnet" viewBox="0 0 24 24"><path d="M6 3.5v8a6 6 0 0 0 12 0v-8h-4v8a2 2 0 0 1-4 0v-8zM6 7.5h4M14 7.5h4"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19.5C4.5 10 9.5 5 19.5 4.5 19 14.5 14 19.5 5 19.5zM5 19.5c3-4.5 6-7 10-9"/></symbol>
+  <symbol id="i-house" viewBox="0 0 24 24"><path d="M3 11.5l9-7.5 9 7.5M5.5 10v10h13V10M10 20v-5.5h4V20"/></symbol>
+  <symbol id="i-wheat" viewBox="0 0 24 24"><path d="M12 21.5V8M12 8.5C9.6 8 8 6.4 8 4c2.4.4 4 1.6 4 4.5zM12 8.5c2.4-.5 4-2.1 4-4.5-2.4.4-4 1.6-4 4.5zM12 14c-2.4-.5-4-2.1-4-4.5M12 14c2.4-.5 4-2.1 4-4.5M12 19c-2.4-.5-4-2.1-4-4.5M12 19c2.4-.5 4-2.1 4-4.5"/></symbol>
+  <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M12 21.5v-9.5M12 13c0-4.3 3.3-6.6 8-6.6 0 4.4-3.3 6.6-8 6.6zM12 16c0-3.2-2.6-5.3-6.6-5.3 0 3.3 2.6 5.3 6.6 5.3z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.2l11 6.8-11 6.8z"/></symbol>
+  <symbol id="i-retry" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.5-5.8M3.5 3.5v4.2h4.2"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><path d="M12 21.5a9.5 9.5 0 1 0 0-19 9.5 9.5 0 0 0 0 19zM9.2 9.2a2.9 2.9 0 1 1 4.5 2.4c-1 .7-1.7 1.2-1.7 2.4M12 17.4v.2"/></symbol>
+  <symbol id="i-cards" viewBox="0 0 24 24"><path d="M7 7.5h10a1.5 1.5 0 0 1 1.5 1.5v10A1.5 1.5 0 0 1 17 20.5H7A1.5 1.5 0 0 1 5.5 19V9A1.5 1.5 0 0 1 7 7.5zM8 4.5h10.5A1.5 1.5 0 0 1 20 6v10"/></symbol>
+</svg>
+
+<div id="app">
+  <div id="stage">
+    <canvas id="game" width="960" height="540" role="img" aria-label="Game view. Bo, a round seed buddy, bounces across floating platforms toward the sunrise."></canvas>
+
+    <!-- In-run display -->
+    <div id="hud" class="hud" hidden>
+      <div class="hud-top">
+        <div class="hud-left">
+          <div id="hud-hearts" class="hearts" role="img" aria-label="Hearts"></div>
+          <div id="hud-shield" class="shields" hidden role="img" aria-label="Shield"></div>
+          <div id="hud-grit" class="grit" role="img" aria-label="Growth meter"></div>
+        </div>
+        <div class="hud-mid">
+          <div id="hud-chapter" class="hud-chapter"></div>
+          <div id="hud-progress" class="progress" role="progressbar" aria-label="Progress to the sunrise" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="progress-fill" id="hud-fill"></div>
+            <div class="progress-bo" id="hud-bo"></div>
+            <svg class="ic ic-fill progress-sun" aria-hidden="true"><use href="#i-spark"/></svg>
+          </div>
+        </div>
+        <div class="hud-right">
+          <div class="stat" id="hud-sparks"><svg class="ic ic-fill" aria-hidden="true"><use href="#i-spark"/></svg><span class="stat-num" id="hud-sparks-n">0</span><span class="stat-of" id="hud-sparks-of"></span></div>
+          <div class="stat" id="hud-helpers" role="img"></div>
+          <button class="icon-btn" id="btn-mute" type="button" aria-label="Sound is on. Press to mute"><svg class="ic" aria-hidden="true"><use href="#i-sound"/></svg></button>
+          <button class="icon-btn" id="btn-pause" type="button" aria-label="Pause"><svg class="ic ic-fill" aria-hidden="true"><use href="#i-pause"/></svg></button>
+        </div>
+      </div>
+      <div id="hud-banner" class="banner" hidden></div>
+      <div id="hud-center" class="center-msg" hidden></div>
+      <div id="hud-hint" class="hint" hidden></div>
+    </div>
+
+    <!-- On-screen buttons for touch devices -->
+    <div id="touch" class="touch" hidden>
+      <div class="touch-group">
+        <button type="button" class="touch-btn" data-hold="vLeft" aria-label="Move left"><svg class="ic" aria-hidden="true"><use href="#i-left"/></svg></button>
+        <button type="button" class="touch-btn" data-hold="vRight" aria-label="Move right"><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button>
+      </div>
+      <div class="touch-group">
+        <button type="button" class="touch-btn" data-hold="vDown" aria-label="Slam down"><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></button>
+        <button type="button" class="touch-btn touch-boost" data-tap="boost" aria-label="Super Bounce"><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg></button>
+      </div>
+    </div>
+
+    <!-- Title -->
+    <section id="screen-title" class="screen screen-title" aria-labelledby="title-h">
+      <div class="title-card">
+        <svg class="ic logo-mark" aria-hidden="true"><use href="#i-sprout"/></svg>
+        <h1 id="title-h" class="logo">Springback</h1>
+        <p class="tagline">Boost resilience. Bounce back stronger.</p>
+        <p class="blurb">Bounce through storms, help others, and see how a person, an ecosystem, a community and a food system each come back.</p>
+        <div class="title-actions">
+          <button class="btn btn-primary btn-lg" id="btn-play" type="button" data-autofocus><svg class="ic ic-fill" aria-hidden="true"><use href="#i-play"/></svg>Play</button>
+          <button class="btn" id="btn-howto" type="button"><svg class="ic" aria-hidden="true"><use href="#i-help"/></svg>How to play</button>
+        </div>
+      </div>
+      <div class="title-foot">
+        <p class="fine">Made for the Bounce Back challenge.</p>
+        <div class="toggles">
+          <button class="btn btn-sm" id="title-sound" type="button"></button>
+          <button class="btn btn-sm" id="title-motion" type="button"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapters -->
+    <section id="screen-chapters" class="screen" aria-labelledby="chapters-h" hidden>
+      <header class="screen-head">
+        <button class="btn btn-sm" id="chapters-back" type="button"><svg class="ic" aria-hidden="true"><use href="#i-left"/></svg>Back</button>
+        <h2 id="chapters-h" class="display">Choose a chapter</h2>
+        <div class="total-stars" id="chapters-stars"></div>
+      </header>
+      <div class="chapter-grid" id="chapter-grid"></div>
+      <footer class="screen-foot">
+        <p class="muted">Each chapter helps someone or something bounce back from a different kind of challenge.</p>
+        <button class="btn btn-primary" id="btn-finale" type="button" hidden>See your impact</button>
+      </footer>
+    </section>
+
+    <!-- Prepare -->
+    <section id="screen-prepare" class="screen" aria-labelledby="prep-h" hidden>
+      <header class="screen-head">
+        <button class="btn btn-sm" id="prep-back" type="button"><svg class="ic" aria-hidden="true"><use href="#i-left"/></svg>Chapters</button>
+        <div class="prep-title">
+          <p class="eyebrow" id="prep-subject"></p>
+          <h2 id="prep-h" class="display"></h2>
+        </div>
+        <button class="btn btn-sm" id="prep-howto" type="button"><svg class="ic" aria-hidden="true"><use href="#i-help"/></svg>How to play</button>
+      </header>
+      <div class="prep-body">
+        <aside class="prep-info">
+          <p id="prep-story" class="story"></p>
+          <p id="prep-goal" class="goal"></p>
+          <h3 class="mini-h">Forecast</h3>
+          <ul class="forecast" id="prep-forecast"></ul>
+          <p class="bonus" id="prep-bonus" hidden></p>
+        </aside>
+        <div class="prep-cards">
+          <div class="prep-cards-head">
+            <h3 id="cards-h" class="mini-h">Pick 3 boost cards</h3>
+            <p class="muted" id="cards-sub">Cards with a gold edge match the forecast.</p>
+          </div>
+          <div class="card-grid" id="card-grid" role="group" aria-labelledby="cards-h"></div>
+        </div>
+      </div>
+      <footer class="screen-foot prep-foot">
+        <p class="controls-strip" id="controls-strip"></p>
+        <div class="prep-actions">
+          <p class="counter" id="prep-count" role="status"></p>
+          <button class="btn" id="btn-recommend" type="button"><svg class="ic" aria-hidden="true"><use href="#i-cards"/></svg>Suggest a plan</button>
+          <button class="btn btn-primary btn-lg" id="btn-start" type="button"><svg class="ic ic-fill" aria-hidden="true"><use href="#i-play"/></svg>Start</button>
+        </div>
+      </footer>
+    </section>
+
+    <!-- Results -->
+    <section id="screen-result" class="screen screen-center" aria-labelledby="res-h" hidden>
+      <div class="result-card">
+        <div class="result-main">
+          <p class="eyebrow" id="res-chapter"></p>
+          <h2 id="res-h" class="display"></h2>
+          <p class="res-sub" id="res-sub"></p>
+          <div class="stars" id="res-stars" role="img"></div>
+          <div class="score" id="res-scorebox"><span class="score-num" id="res-score">0</span><span class="score-label">Resilience score</span></div>
+          <ul class="stat-rows" id="res-rows"></ul>
+        </div>
+        <div class="result-side">
+          <h3 class="mini-h">What your boost cards did</h3>
+          <ul class="card-report" id="res-cards"></ul>
+          <p class="fact" id="res-fact"></p>
+        </div>
+        <div class="result-actions">
+          <button class="btn btn-primary btn-lg" id="res-next" type="button" data-autofocus></button>
+          <button class="btn" id="res-again" type="button"><svg class="ic" aria-hidden="true"><use href="#i-retry"/></svg><span id="res-again-t">Play again</span></button>
+          <button class="btn" id="res-cards-btn" type="button"><svg class="ic" aria-hidden="true"><use href="#i-cards"/></svg>Change cards</button>
+          <button class="btn" id="res-chapters" type="button"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg>Chapters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Finale -->
+    <section id="screen-finale" class="screen screen-center" aria-labelledby="fin-h" hidden>
+      <div class="finale-card">
+        <svg class="ic logo-mark" aria-hidden="true"><use href="#i-sprout"/></svg>
+        <h2 id="fin-h" class="display"></h2>
+        <p id="fin-text" class="story"></p>
+        <div class="finale-stars" id="fin-stars"></div>
+        <h3 class="mini-h">Try this in real life</h3>
+        <ul class="steps" id="fin-steps"></ul>
+        <div class="result-actions">
+          <button class="btn btn-primary btn-lg" id="fin-chapters" type="button" data-autofocus>Back to chapters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pause -->
+    <section id="screen-pause" class="screen modal" role="dialog" aria-modal="true" aria-labelledby="pause-h" hidden>
+      <div class="modal-card">
+        <h2 id="pause-h" class="display">Paused</h2>
+        <div class="stack">
+          <button class="btn btn-primary btn-lg" id="pause-resume" type="button" data-autofocus><svg class="ic ic-fill" aria-hidden="true"><use href="#i-play"/></svg>Resume</button>
+          <button class="btn" id="pause-restart" type="button"><svg class="ic" aria-hidden="true"><use href="#i-retry"/></svg>Restart chapter</button>
+          <button class="btn" id="pause-cards" type="button"><svg class="ic" aria-hidden="true"><use href="#i-cards"/></svg>Change cards</button>
+          <button class="btn" id="pause-howto" type="button"><svg class="ic" aria-hidden="true"><use href="#i-help"/></svg>How to play</button>
+          <button class="btn" id="pause-chapters" type="button"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg>All chapters</button>
+        </div>
+        <div class="toggles">
+          <button class="btn btn-sm" id="pause-sound" type="button"></button>
+          <button class="btn btn-sm" id="pause-motion" type="button"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- How to play -->
+    <section id="screen-howto" class="screen modal" role="dialog" aria-modal="true" aria-labelledby="howto-h" hidden>
+      <div class="modal-card wide">
+        <h2 id="howto-h" class="display">How to play</h2>
+        <ol class="howto-steps">
+          <li><strong>Prepare.</strong> Check the forecast, then pick 3 boost cards that match it.</li>
+          <li><strong>Bounce.</strong> Bo bounces by itself. You steer so Bo lands on platforms and not in gaps.</li>
+          <li><strong>Help others.</strong> Reach friends on the high platforms to heal and get a team shield. Land on grumpy clouds to turn them into growth.</li>
+          <li><strong>Bounce back.</strong> Fall in a gap and you lose a heart, then you pop back up. Run out of hearts and you try again with a comeback bonus.</li>
+        </ol>
+        <dl class="keys">
+          <div><dt><kbd>&larr;</kbd> <kbd>&rarr;</kbd> or <kbd>A</kbd> <kbd>D</kbd></dt><dd>Steer</dd></div>
+          <div><dt><kbd>Space</kbd> or <kbd>&uarr;</kbd> or <kbd>W</kbd></dt><dd>Super Bounce. Tap just before you land.</dd></div>
+          <div><dt><kbd>&darr;</kbd> or <kbd>S</kbd></dt><dd>Slam down faster</dd></div>
+          <div><dt><kbd>P</kbd> or <kbd>Esc</kbd></dt><dd>Pause</dd></div>
+          <div><dt><kbd>M</kbd></dt><dd>Mute sound</dd></div>
+        </dl>
+        <button class="btn btn-primary btn-lg" id="howto-close" type="button" data-autofocus>Got it</button>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<div id="rotate" class="rotate" hidden>
+  <svg class="ic" aria-hidden="true"><use href="#i-sprout"/></svg>
+  <p>Turn your device sideways to play Springback.</p>
+</div>
+
+<div id="sr-live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+<noscript><p style="color:#fff;font:16px sans-serif;padding:24px">Springback needs JavaScript to run. Please turn it on and reload.</p></noscript>
+
+<script>
+/*{{JS}}*/
+</script>
+</body>
+</html>
